@@ -1,0 +1,300 @@
+[data-ch2-shot="waiting"] [data-ch2-art="waiting"],
+[data-ch2-shot="call"] [data-ch2-art="call"],
+[data-ch2-shot="phone"] [data-ch2-art="phone"],
+[data-ch2-shot="rejection"] [data-ch2-art="rejection"],
+[data-ch2-shot="guarded"] [data-ch2-art="guarded"] { opacity: 1; }
+
+.scene:is([data-ch2-shot="waiting"], [data-ch2-shot="call"], [data-ch2-shot="phone"], [data-ch2-shot="rejection"], [data-ch2-shot="guarded"]) .art-bg {
+  opacity: 0;
+}
+
+.ch2-art { transition: opacity .52s ease; }
+
+[data-ch2-art="guarded"] .library-corruption {
+  background-image: url("assets/chapter-one-reflection-on-argument.jpg");
+  clip-path: inset(38% 42% 61.4% 42%);
+  --corruption-upper: inset(33.4% 43% 66.1% 43%);
+  --corruption-lower: inset(69% 43% 30.4% 43%);
+  opacity: 0;
+}
+
+.scene[data-ch2-shot="guarded"]:not(.effects-off) [data-ch2-art="guarded"] .library-corruption {
+  --corruption-opacity: calc(var(--null-pressure, 0) * .52);
+  animation: libraryInterference 4.6s steps(1) -.8s infinite;
+}
+
+.ch2-art .ch2-call-expression {
+  position: absolute;
+  inset: calc(202 / 768 * 100%) auto auto calc(544 / 1344 * 100%);
+  width: calc(244 / 1344 * 100%);
+  height: calc(178 / 768 * 100%);
+  opacity: 0;
+  transition: opacity .3s ease;
+}
+
+[data-ch2-mood="disappointed"] [data-call-expression="disappointed"],
+[data-ch2-mood="uneasy"] [data-call-expression="uneasy"] { opacity: 1; }
+
+.null-stage {
+  position: absolute;
+  z-index: 8;
+  inset: 0;
+  overflow: hidden;
+  background: #000;
+  pointer-events: none;
+  visibility: hidden;
+  opacity: 0;
+}
+
+[data-ch2-shot="null"] .null-stage,
+[data-ch2-transition="depart"] .null-stage {
+  visibility: visible;
+  opacity: 1;
+}
+
+.null-composition {
+  position: absolute;
+  width: max(100vw, 175svh);
+  aspect-ratio: 7 / 4;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.null-form, .null-figure, .null-cloak, .null-ghost, .null-scan {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.null-cloak, .null-ghost {
+  background: url("assets/chapter-two-null.jpg") center / 100% 100%;
+}
+
+.null-cloak {
+  clip-path: polygon(56.9% 43%, 60% 50%, 66.2% 88%, 65.5% 96%, 62.8% 88%, 57.4% 81%);
+  transform-origin: 57% 43%;
+  animation: null-cloak-sway 9s ease-in-out infinite;
+}
+
+.null-ghost {
+  clip-path: polygon(34% 19%, 66% 19%, 66% 21%, 34% 21%, 34% 45%, 66% 45%, 66% 49%, 34% 49%);
+  filter: saturate(1.7) hue-rotate(-28deg);
+  mix-blend-mode: screen;
+  opacity: 0;
+  animation: null-ghosting 6.8s steps(1) infinite;
+}
+
+.null-eye {
+  position: absolute;
+  left: 48.65%;
+  top: 17.85%;
+  width: .91%;
+  aspect-ratio: 1.42;
+  transform: translate(-50%, -50%) rotate(-7deg);
+  border-radius: 42% 61% 43% 56%;
+  background: radial-gradient(ellipse, #fff2d7 0 14%, #ff433c 20% 54%, #be092d 72%, #520719 93%);
+  box-shadow: 0 0 5px 1px #f61c3994, 0 0 calc(8px + 21px * var(--null-pressure, 0)) #f50d39a8;
+  opacity: calc(.67 + .32 * var(--null-pressure, 0));
+  transition: opacity .6s ease, box-shadow .7s ease;
+  animation: null-eye-breath 5s ease-in-out infinite;
+}
+
+.null-scan {
+  background: repeating-linear-gradient(180deg, transparent 0 4px, #cb9fbd26 4px 5px);
+  opacity: calc(.15 + .57 * var(--null-pressure, 0));
+  transition: opacity .65s ease;
+}
+
+.null-scan::after {
+  content: "";
+  position: absolute;
+  inset: -24% 0 auto;
+  height: 30%;
+  background: linear-gradient(transparent, #aa4f6928 45%, transparent);
+  animation: null-sweep 15s linear infinite;
+}
+
+@keyframes null-sweep { to { transform: translateY(440%); } }
+
+.chapter-two-rift {
+  position: absolute;
+  z-index: 10;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background:
+    linear-gradient(90deg, transparent 2%, #6c9eb840 18%, transparent 64%, #b1517180 82%, transparent 98%),
+    repeating-linear-gradient(90deg, transparent 0 14px, #bb748357 14px 19px, transparent 19px 42px);
+  clip-path: polygon(0 32%, 100% 32%, 100% 32.9%, 0 32.9%, 0 59%, 100% 59%, 100% 61%, 0 61%);
+}
+
+[data-ch2-shot="null"]:not(.effects-off) .chapter-two-rift {
+  animation: null-rift 8.3s steps(1) infinite;
+}
+
+[data-ch2-shot="null"]:not(.effects-off) .dialogue::after {
+  content: "";
+  position: absolute;
+  inset: -1px 2% auto 11%;
+  height: 2px;
+  pointer-events: none;
+  background: repeating-linear-gradient(90deg, transparent 0 12px, #ad5878 12px 23px, #7d9ab3 23px 25px);
+  animation: null-dialogue-edge 8.3s ease-in-out infinite;
+}
+
+@keyframes null-dialogue-edge {
+  0%, 66%, 82%, 100% { opacity: 0; transform: none; }
+  74% { opacity: calc(var(--null-pressure, 0) * .67); transform: translateX(4px); }
+}
+
+[data-ch2-breach="true"]:not(.effects-off) .chapter-two-rift {
+  animation: null-breach 1.7s ease-out both;
+}
+
+[data-ch2-breach="true"]:not(.effects-off) .phone-device {
+  animation: null-phone-breach 1.7s ease-out both;
+}
+
+.scene[data-ch2-phone="thread"]:not(.effects-off) .phone-device::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background: repeating-linear-gradient(180deg, transparent 0 8px, #b98ca246 8px 9px);
+  opacity: var(--ch2-phone-noise, 0);
+}
+
+[data-ch2-transition="emerge"] .null-form { animation: null-assemble 1.7s ease both; }
+[data-ch2-transition="emerge"] .null-eye { animation: null-eye-appear 1.7s ease both; }
+[data-ch2-transition="emerge"] .null-scan { animation: null-scan-appear 1.7s ease both; }
+[data-ch2-transition="depart"] .null-stage { animation: null-stage-depart 1.15s ease both; }
+[data-ch2-transition="depart"] .null-form { animation: null-dissolve 1.15s ease both; }
+[data-ch2-transition="depart"] .null-eye { animation: null-eye-depart 1.15s ease both; }
+
+@keyframes null-eye-breath { 52% { filter: brightness(1.28); } }
+@keyframes null-cloak-sway { 41% { transform: rotate(.65deg); } 73% { transform: rotate(-.25deg); } }
+@keyframes null-ghosting {
+  0%, 26%, 59%, 91%, 100% { opacity: 0; transform: none; }
+  23%, 55%, 88% { opacity: calc(var(--null-pressure, 0) * .68); transform: translateX(8px); }
+  24.5%, 57% { opacity: calc(var(--null-pressure, 0) * .4); transform: translateX(-5px); }
+}
+@keyframes null-rift {
+  0%, 37%, 77%, 100% { opacity: 0; transform: none; }
+  34%, 70%, 76% { opacity: calc(var(--null-pressure, 0) * .63); transform: translateX(8px); }
+  74% { opacity: calc(var(--null-pressure, 0) * .4); transform: translate(-7px, 8%); }
+}
+@keyframes null-breach {
+  0%, 100% { opacity: 0; transform: none; }
+  38% { opacity: .45; transform: translateX(12px); }
+  53% { opacity: .21; transform: translate(-7px, 6%); }
+}
+@keyframes null-phone-breach {
+  0%, 22%, 100% { transform: none; }
+  34% { transform: translateX(4px) skewX(-.5deg); }
+  45% { transform: translateX(-2px); }
+}
+@keyframes null-assemble {
+  0%, 35% { opacity: 0; clip-path: inset(22% 0 69%); }
+  58% { opacity: .46; clip-path: polygon(0 2%, 100% 2%, 100% 29%, 0 29%, 0 53%, 100% 53%, 100% 66%, 0 66%); }
+  100% { opacity: 1; clip-path: inset(0); }
+}
+@keyframes null-eye-appear {
+  0%, 22% { opacity: 0; }
+  47% { opacity: .86; }
+  100% { opacity: calc(.67 + .32 * var(--null-pressure, 0)); }
+}
+@keyframes null-scan-appear {
+  0%, 30% { opacity: 0; }
+  100% { opacity: calc(.15 + .57 * var(--null-pressure, 0)); }
+}
+@keyframes null-dissolve {
+  0% { opacity: 1; clip-path: inset(0); }
+  48% { opacity: .34; clip-path: polygon(0 9%, 100% 9%, 100% 23%, 0 23%, 0 49%, 100% 49%, 100% 58%, 0 58%); }
+  70%, 100% { opacity: 0; clip-path: inset(30% 0 62%); }
+}
+@keyframes null-eye-depart {
+  0%, 67% { opacity: .91; }
+  100% { opacity: 0; }
+}
+@keyframes null-stage-depart {
+  0%, 60% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+.scene[data-ch2-phone="preview"][data-ch2-shot="null"] .phone-view {
+  opacity: 1;
+  visibility: visible;
+  background: transparent;
+  justify-items: end;
+  padding: clamp(40px, 21svh, 180px) 6vw 0 0;
+  transition: opacity .38s ease;
+  pointer-events: none;
+}
+
+.scene[data-ch2-phone="preview"][data-ch2-shot="null"] .phone-device {
+  width: min(32vw, 410px);
+  height: auto;
+  max-height: 48svh;
+  border: 1px solid #bd728d94;
+  border-radius: 3px;
+  background: #19101bde;
+  box-shadow: inset 2px 0 #a93d6359, 0 0 30px #3f173738;
+  pointer-events: auto;
+}
+
+[data-ch2-phone="preview"] .phone-status { display: none; }
+
+.scene[data-ch2-transition]:not([data-ch2-transition=""]) .dialogue { visibility: hidden; }
+
+.effects-off :is(.null-cloak, .null-ghost, .null-eye, .null-scan, .chapter-two-rift, .null-stage, .null-form),
+.effects-off .null-scan::after { animation: none; }
+.effects-off .null-scan { opacity: .1; }
+.effects-off :is(.ch2-art, .ch2-call-expression, .null-scan, .null-eye) { transition: none; }
+.menu-open :is(.null-cloak, .null-ghost, .null-eye, .chapter-two-rift),
+.menu-open .null-scan::after { animation-play-state: paused; }
+
+@media (max-width: 700px) {
+  [data-ch2-art="waiting"] { width: max(100vw, 156svh); top: 43%; }
+  [data-ch2-art="call"] { width: max(100vw, 155svh); top: 47%; }
+  [data-ch2-art="phone"] { width: max(100vw, 145svh); top: 44%; }
+  .scene[data-scene="ch2_choice"][data-presentation="choices"] {
+    display: grid;
+    grid-template: minmax(0, 1fr) auto / minmax(0, 1fr);
+  }
+  [data-scene="ch2_choice"][data-presentation="choices"] :is(.dialogue, .choices) {
+    position: relative;
+    inset: auto;
+    grid-column: 1;
+  }
+  [data-scene="ch2_choice"][data-presentation="choices"] .choices {
+    grid-row: 1;
+    align-self: end;
+    justify-self: end;
+    max-height: min(100%, 43svh);
+    margin: 0 5% 10px 0;
+  }
+  [data-scene="ch2_choice"][data-presentation="choices"] .dialogue {
+    grid-row: 2;
+    min-height: 0;
+    margin: 0 3% 5svh;
+  }
+  .scene[data-ch2-phone="preview"][data-ch2-shot="null"] .phone-view {
+    padding: 35svh 12px 0;
+    justify-items: center;
+  }
+  .scene[data-ch2-phone="preview"][data-ch2-shot="null"] .phone-device {
+    width: min(92vw, 410px);
+    max-height: 32svh;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .null-stage, .null-form, .null-eye, .null-scan, .null-scan::after, .null-ghost, .null-cloak, .chapter-two-rift {
+    animation: none !important;
+  }
+  .scene[data-ch2-shot="null"] .dialogue::after { animation: none !important; opacity: 0; }
+  [data-ch2-art="guarded"] .library-corruption { animation: none !important; }
+}

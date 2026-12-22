@@ -1,0 +1,113 @@
+.scene[data-chapter-view="ch2-null"] {
+  background: radial-gradient(ellipse at 48% 47%, #241421, #09060b 70%);
+}
+
+.scene[data-chapter-view="ch2-null"] .art-bg { opacity: 0; }
+
+.scene[data-chapter-view="ch2-null"] .glitch-layer {
+  opacity: calc(.08 + var(--glitch, 0) * .38);
+}
+
+.scene.effects-off[data-chapter-view="ch2-null"] .glitch-layer { opacity: .05; animation: none; }
+
+.scene[data-ch2-phone]:not([data-ch2-phone=""]) .phone-face {
+  padding: 10px 12px 14px;
+}
+
+.scene[data-ch2-phone]:not([data-ch2-phone=""]) .phone-face time {
+  font: 400 15px/1.2 var(--mono);
+}
+
+.scene[data-ch2-phone]:not([data-ch2-phone=""]) .phone-device {
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.scene[data-ch2-phone]:not([data-ch2-phone=""]) .phone-view { pointer-events: auto; }
+
+.chapter-two-phone {
+  display: grid;
+  gap: 9px;
+  text-align: left;
+}
+
+.chapter-two-phone[hidden],
+.chapter-two-phone-next[hidden] { display: none; }
+
+.chapter-two-phone-notice {
+  margin: 8px 0;
+  color: var(--pink);
+  font: 12px/1.4 var(--mono);
+  overflow-wrap: anywhere;
+}
+
+.chapter-two-thread { display: grid; gap: 7px; }
+
+.chapter-two-thread .phone-notification {
+  margin: 0 7% 0 0;
+  padding: 8px 11px;
+  font-size: 13px;
+}
+
+.chapter-two-thread .phone-notification.outgoing {
+  margin: 0 0 0 7%;
+  background: #3c2538;
+}
+
+.chapter-two-thread .phone-notification span { color: #f4dce7; }
+.chapter-two-thread .phone-notification small { color: #d2a3b4; }
+
+.chapter-two-phone-next {
+  position: relative;
+  inset: auto;
+  justify-self: end;
+  width: 44px;
+  height: 32px;
+}
+
+.chapter-two-phone-next::after { left: 18px; top: 10px; }
+
+.scene[data-ch2-phone="call"] .chapter-two-phone {
+  padding-top: min(10vh, 56px);
+  text-align: center;
+}
+
+.scene[data-ch2-memory]:not([data-ch2-memory=""]) .dialogue-text::before {
+  content: "ФРАГМЕНТ ВОСПОМИНАНИЯ";
+  display: block;
+  margin-bottom: 8px;
+  color: var(--pink);
+  font: 10px/1.3 var(--mono);
+  letter-spacing: .13em;
+}
+
+.scene.ch2-distortion:not(.effects-off) .phone-device,
+.scene.ch2-distortion:not(.effects-off)[data-ch2-memory="original"] .dialogue-text {
+  animation: phone-rewind .86s ease-out;
+}
+
+.scene.ch2-distortion:not(.effects-off)[data-ch2-memory="corrupted"] .dialogue-text {
+  animation: memory-fragment .65s ease-out;
+}
+
+@keyframes memory-fragment {
+  0%, 27%, 100% { transform: none; text-shadow: none; }
+  12% { transform: translateX(2px); text-shadow: -2px 0 #9e99cc9c, 2px 0 #bf6a8c94; }
+}
+
+.scene.interstitial-outro.ch2-closing .interstitial-text {
+  animation: ch2-ending-fade 1.2s ease both;
+}
+
+@keyframes ch2-ending-fade {
+  0%, 20% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+.scene.effects-off.interstitial-outro.ch2-closing .interstitial-text { animation: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .scene.ch2-distortion .phone-device,
+  .scene.ch2-distortion .dialogue-text,
+  .scene.interstitial-outro.ch2-closing .interstitial-text { animation: none !important; }
+}

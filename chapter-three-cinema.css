@@ -1,0 +1,353 @@
+.chapter-three-cinema {
+  position: absolute;
+  z-index: 9;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.scene:is([data-ch3-view="stranger"], [data-ch3-view="yuno"]) .chapter-three-dark::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #14172a8a, #0b0b18f5 91%),
+    url("assets/library-rain.jpg") center / cover;
+  filter: saturate(.7) contrast(1.15);
+  opacity: .43;
+}
+
+.chapter-three-stranger,
+.chapter-three-yuno {
+  position: absolute;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(-50%);
+  transition: opacity .65s ease, left .9s ease, transform .9s ease, visibility 0s .65s;
+}
+
+.scene:is([data-ch3-stranger="main"], [data-ch3-stranger="aside"], [data-ch3-stranger="departing"]) .chapter-three-stranger,
+.scene[data-ch3-yuno="hands"] .yuno-hands,
+.scene[data-ch3-yuno="advanced"] .yuno-advanced {
+  opacity: 1;
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+.scene.prologue-dark .chapter-three-cinema {
+  display: none;
+}
+
+.chapter-three-stranger {
+  --portrait: url("assets/chapter-three-stranger.webp");
+  width: min(75vw, 53svh);
+  aspect-ratio: 836 / 1502;
+  top: 3%;
+  left: 47%;
+  transform-origin: 58% 15%;
+}
+
+.scene[data-scene="ch3_philosophical_conflict"] .chapter-three-stranger {
+  transform: translateX(-50%) scale(1.14);
+}
+
+.scene.ch3-attention .chapter-three-stranger {
+  transform: translate(-48%, -1%) scale(1.13);
+}
+
+.scene:is([data-ch3-stranger="aside"], [data-ch3-stranger="departing"], [data-ch3-stranger="gone"]) .chapter-three-stranger {
+  left: 78%;
+  width: min(44vw, 40svh);
+  top: 12%;
+}
+
+.stranger-portrait,
+.stranger-portrait > *,
+.chapter-three-yuno > * {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.stranger-portrait img {
+  filter: brightness(.9) drop-shadow(0 0 22px #849de64f);
+}
+
+.stranger-eye-shadow {
+  background: repeating-linear-gradient(0deg, #070a1c 0 2px, #14162c 2px 3px, transparent 3px 6px);
+  clip-path: polygon(55% 7%, 68% 6.2%, 69% 7.2%, 68% 8.3%, 64% 8.5%, 62% 9.1%, 56% 9.2%);
+  opacity: .57;
+}
+
+.scene:not(.effects-off) .stranger-eye-shadow { animation: stranger-shadow 8s ease-in-out infinite; }
+
+.stranger-fragments {
+  opacity: 0;
+  background: repeating-linear-gradient(90deg, #8dc3f552 0 4px, #9cb9f704 4px 13px, transparent 13px 17px),
+    repeating-linear-gradient(0deg, #9daeff 0 2px, transparent 2px 15px);
+  mask: var(--portrait) center / 100% 100%;
+  mix-blend-mode: screen;
+}
+
+.scene:is([data-ch3-stranger="departing"], [data-ch3-stranger="gone"]):not(.effects-off) .stranger-portrait img,
+.scene:is([data-ch3-stranger="departing"], [data-ch3-stranger="gone"]):not(.effects-off) .stranger-eye-shadow {
+  animation: stranger-dissolve 2.5s ease-out both;
+}
+
+.scene:is([data-ch3-stranger="departing"], [data-ch3-stranger="gone"]):not(.effects-off) .stranger-fragments {
+  animation: stranger-pixels 2.5s ease-out both;
+}
+
+@keyframes stranger-shadow {
+  0%, 100% { opacity: .55; transform: none; }
+  64% { opacity: .81; transform: translateX(2px); }
+  78% { opacity: .66; }
+}
+
+@keyframes stranger-dissolve {
+  0%, 12% { opacity: 1; }
+  54% { opacity: .56; transform: translateX(2px); }
+  76% { opacity: .23; mask-image: repeating-linear-gradient(0deg, #000 0 5px, transparent 5px 16px); }
+  100% { opacity: .02; transform: translateX(-5px); }
+}
+
+@keyframes stranger-pixels {
+  0%, 100% { opacity: 0; transform: translateY(3%); }
+  33% { opacity: .72; transform: translate(-1%, -1%); }
+  69% { opacity: .28; transform: translate(3%, -4%); }
+}
+
+.scene[data-ch3-view]:not([data-ch3-view=""]) .null-stage {
+  transition: opacity .65s ease, visibility 0s .65s;
+}
+
+.scene[data-ch3-view]:not([data-ch3-view=""])[data-ch2-shot="null"] .null-stage { transition-delay: 0s; }
+
+.scene[data-scene="ch3_protocol_discovery"] .null-stage {
+  background: #080509;
+}
+
+.scene[data-scene="ch3_protocol_discovery"] .null-composition {
+  left: 23%;
+  width: max(80vw, 137svh);
+  top: 46%;
+  mask-image: radial-gradient(ellipse at 50% 50%, #000 23%, #000c 47%, transparent 70%);
+}
+
+.chapter-three-yuno {
+  left: 50%;
+  top: 6%;
+  isolation: isolate;
+  --yuno-color: 0;
+  --yuno-pixels: 0;
+  --yuno-boost: 0;
+  --yuno-aura: 0;
+}
+
+.yuno-hands {
+  --portrait: url("assets/chapter-three-yuno-hands.webp");
+  --fragment-mask: url("assets/chapter-three-hands-mask.webp");
+  --aura-mask: url("assets/chapter-three-hands-aura.webp");
+  width: min(97vw, 106svh);
+  aspect-ratio: 1216 / 832;
+}
+
+.yuno-advanced {
+  --portrait: url("assets/chapter-three-yuno-corrupted.webp");
+  --fragment-mask: url("assets/chapter-three-corruption-mask.webp");
+  --aura-mask: url("assets/chapter-three-corrupted-aura.webp");
+  width: min(87vw, 50svh);
+  aspect-ratio: 832 / 1216;
+  top: 1%;
+}
+
+.scene[data-scene="ch3_protocol_discovery"] .chapter-three-yuno { left: 56%; }
+
+.scene[data-ch3-yuno]:not([data-ch3-yuno=""]) .dialogue {
+  background: linear-gradient(105deg, #160a12f0, #28121df0);
+  backdrop-filter: none;
+}
+
+.scene[data-ch3-yuno]:not([data-ch3-yuno=""]) .grain { animation: none; }
+
+.scene[data-glitch-band="1"] .chapter-three-yuno { --yuno-pixels: .33; }
+.scene[data-glitch-band="2"] .chapter-three-yuno { --yuno-color: .78; --yuno-pixels: .62; --yuno-aura: .42; }
+.scene[data-glitch-band="3"] .chapter-three-yuno { --yuno-color: .95; --yuno-pixels: .83; --yuno-aura: .78; }
+.scene[data-glitch-band="4"] .chapter-three-yuno { --yuno-color: 1; --yuno-pixels: .96; --yuno-aura: 1; }
+
+.chapter-three-yuno img {
+  filter: brightness(.88) drop-shadow(0 12px 28px #04030aad);
+}
+
+.yuno-partial-color,
+.yuno-gaze,
+.yuno-rgb-displacement {
+  background: var(--portrait) center / 100% 100% no-repeat;
+}
+
+.yuno-partial-color {
+  mask: url("assets/chapter-three-hair-and-eyes.webp") center / 100% 100%;
+  filter: brightness(.56) saturate(1.65);
+  opacity: var(--yuno-color);
+}
+
+.yuno-gaze {
+  mask: url("assets/chapter-three-gaze-mask.webp") center / 100% 100%;
+  filter: brightness(.88);
+}
+
+.scene:is([data-glitch-band="2"], [data-glitch-band="3"], [data-glitch-band="4"]) .yuno-gaze {
+  filter: brightness(.58) saturate(1.5);
+}
+
+.yuno-pixel-fragments,
+.yuno-rgb-displacement {
+  mask: var(--fragment-mask) center / 100% 100%;
+  opacity: 0;
+  mix-blend-mode: screen;
+}
+
+.yuno-pixel-fragments {
+  background:
+    repeating-linear-gradient(90deg, #420e2e 0 2px, transparent 2px 6px, #ff597f 6px 9px, transparent 9px 23px),
+    repeating-linear-gradient(0deg, transparent 0 19px, #a8b5f3b5 19px 23px, transparent 23px 33px);
+}
+
+.yuno-rgb-displacement {
+  filter: saturate(2) contrast(1.36) drop-shadow(-2px 0 #76cdf1c4) drop-shadow(3px 0 #db315fb8);
+}
+
+.yuno-energy {
+  opacity: var(--yuno-aura);
+  transform: scale(1.14, 1.04);
+  mask: var(--aura-mask) center / 100% 100%;
+  overflow: hidden;
+  background: radial-gradient(ellipse at center, #56112666, #14030b 49%, transparent 72%);
+}
+
+.yuno-energy::before,
+.yuno-energy::after {
+  content: "";
+  position: absolute;
+  inset: -32% -42%;
+  transform-origin: 50% 50%;
+}
+
+.yuno-energy::before {
+  background:
+    repeating-radial-gradient(ellipse at 48% 52%, transparent 0 3.8%, #64172770 4.3%, transparent 5.7%, #d52b5166 6.5%, transparent 8.5%),
+    conic-gradient(from 20deg, #19030d 0deg, #9b1a37b0 55deg, #220712 109deg, #ca305a96 184deg, #1f0713 226deg, #9b174d9c 282deg, #19030d 360deg);
+}
+
+.yuno-energy::after {
+  background:
+    radial-gradient(circle, #f45473 0 1px, transparent 2px) 0 0 / 47px 83px,
+    radial-gradient(circle, #e129536d 0 1px, transparent 2.4px) 18px 16px / 74px 43px;
+  opacity: .54;
+}
+
+:is(.scene[data-ch3-yuno="hands"]:not(.effects-off) .yuno-hands,
+    .scene[data-ch3-yuno="advanced"]:not(.effects-off) .yuno-advanced) {
+  & .yuno-pixel-fragments { animation: yuno-pixels 4.8s ease-out infinite; }
+  & .yuno-rgb-displacement { animation: yuno-slices 5.2s -.9s ease-out infinite; }
+}
+
+:is(.scene[data-ch3-yuno="hands"]:is([data-glitch-band="2"], [data-glitch-band="3"], [data-glitch-band="4"]):not(.effects-off) .yuno-hands,
+    .scene[data-ch3-yuno="advanced"]:not(.effects-off) .yuno-advanced) {
+  & .yuno-energy::before { animation: yuno-wave 7s linear infinite; }
+  & .yuno-energy::after { animation: yuno-drift 8s linear infinite; }
+}
+
+.scene[data-ch3-hands="4"]:not(.effects-off) .yuno-hands .yuno-gaze { animation: yuno-look-left .65s ease both; }
+.scene[data-ch3-hands="5"]:not(.effects-off) .yuno-hands .yuno-gaze { animation: yuno-look-right .65s ease both; }
+
+.scene[data-ch3-view="yuno"][data-glitch-band="0"] .chapter-three-interference::after {
+  opacity: 0;
+}
+
+.scene:is([data-ch3-hands="4"], [data-ch3-hands="5"]):not(.effects-off) .chapter-three-yuno {
+  --yuno-boost: .14;
+}
+
+.scene:is([data-ch3-hands="4"], [data-ch3-hands="5"])[data-glitch-band="0"]:not(.effects-off) .chapter-three-yuno {
+  --yuno-pixels: .25;
+  --yuno-boost: 0;
+  & .yuno-pixel-fragments { animation-iteration-count: 1; animation-duration: 1s; }
+  & .yuno-rgb-displacement { animation-iteration-count: 1; animation-duration: 1s; animation-delay: 0s; }
+}
+
+.scene[data-ch3-hands="5"][data-glitch-band="0"]:not(.effects-off) .yuno-hands .yuno-rgb-displacement {
+  animation: yuno-reform .8s ease-out both;
+}
+
+@keyframes yuno-pixels {
+  0%, 59%, 100% { opacity: 0; transform: none; }
+  15%, 36% {
+    opacity: min(1, calc(var(--yuno-pixels) + var(--yuno-boost)));
+    clip-path: polygon(0 15%, 100% 15%, 100% 29%, 0 29%, 0 41%, 100% 41%, 100% 46%, 0 46%, 0 78%, 100% 78%, 100% 86%, 0 86%);
+  }
+  41% { opacity: calc(min(1, var(--yuno-pixels) + var(--yuno-boost)) * .6); transform: translate(-3px, 3px); }
+}
+
+@keyframes yuno-slices {
+  0%, 63%, 100% { opacity: 0; transform: none; }
+  18% {
+    opacity: calc(var(--yuno-pixels) * .76);
+    clip-path: polygon(0 18%, 100% 18%, 100% 35%, 0 35%, 0 59%, 100% 59%, 100% 63%, 0 63%, 0 86%, 100% 86%, 100% 91%, 0 91%);
+    transform: translateX(4px);
+  }
+  39% {
+    opacity: calc(var(--yuno-pixels) * .5);
+    clip-path: polygon(0 24%, 100% 24%, 100% 27%, 0 27%, 0 46%, 100% 46%, 100% 52%, 0 52%, 0 73%, 100% 73%, 100% 83%, 0 83%);
+    transform: translateX(-3px);
+  }
+}
+
+@keyframes yuno-reform {
+  0%, 100% { opacity: 0; transform: none; }
+  24% { opacity: .26; transform: translateX(-3px); clip-path: inset(19% 0 73%); }
+  52% { opacity: .13; transform: translateX(2px); clip-path: inset(30% 0 62%); }
+}
+
+@keyframes yuno-wave { to { transform: rotate(1turn); } }
+@keyframes yuno-drift { to { transform: translate(-47px, -83px); } }
+@keyframes yuno-look-left { 45%, 100% { transform: translateX(-1.7px); } }
+@keyframes yuno-look-right { 0% { transform: translateX(-1.7px); } 100% { transform: translateX(1.7px); } }
+
+.scene[data-scene="ch3_null_return"].ch3-distortion:not(.effects-off) .chapter-three-interference::after {
+  background: repeating-linear-gradient(180deg, transparent 0 9px, #b41647a8 10px 12px, transparent 15px 25px);
+  animation: chapter-three-displace 1.35s ease-out both;
+}
+
+.scene[data-ch3-document="system"]:not(.effects-off) .chapter-three-document,
+.scene[data-ch3-document="protocol"][data-glitch-band="4"]:not(.effects-off) .chapter-three-document {
+  animation: ch3-record-edge 7s ease-in-out infinite;
+}
+
+.scene[data-ch3-yuno]:not([data-ch3-yuno=""])[data-glitch-band="4"]:not(.effects-off) .dialogue {
+  animation: ch3-record-edge 7s ease-in-out infinite reverse;
+}
+
+@keyframes ch3-record-edge {
+  0%, 55%, 100% { box-shadow: 0 0 0 #6175aa00; }
+  62% { box-shadow: 3px 0 #8c437754, -3px 0 #6175aa64; }
+  71% { box-shadow: -2px 0 #96523e4a, 2px 0 #6175aa27; }
+}
+
+.scene.effects-off .chapter-three-stranger,
+.scene.effects-off .chapter-three-yuno,
+.scene.effects-off[data-ch3-view]:not([data-ch3-view=""]) .null-stage { transition: none; }
+.scene.effects-off[data-ch3-stranger="departing"] .chapter-three-stranger { opacity: .35; }
+.scene.effects-off .yuno-energy::after { display: none; }
+
+@media (max-width: 700px) {
+  .yuno-hands { width: min(119vw, 103svh); top: 12%; }
+  .yuno-advanced { width: min(109vw, 49svh); top: 4%; }
+  .scene[data-scene="ch3_protocol_discovery"] .yuno-hands { width: min(86vw, 84svh); left: 49%; }
+  .scene[data-scene="ch3_protocol_discovery"] .yuno-advanced { left: 49%; }
+  .scene:is([data-ch3-stranger="aside"], [data-ch3-stranger="departing"], [data-ch3-stranger="gone"]) .chapter-three-stranger {
+    top: 9%;
+    left: 80%;
+  }
+  .scene[data-scene="ch3_protocol_discovery"] .null-composition { left: 19%; }
+}

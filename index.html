@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#10090e" />
+  <link rel="icon" href="data:," />
+  <title>Glitch Girl</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="staging.css" />
+  <link rel="stylesheet" href="chapter-one.css" />
+  <link rel="stylesheet" href="dialogue.css" />
+  <link rel="stylesheet" href="chapter-two.css" />
+  <link rel="stylesheet" href="chapter-two-cinema.css" />
+  <link rel="stylesheet" href="chapter-three.css" />
+  <link rel="stylesheet" href="chapter-three-cinema.css" />
+  <link rel="stylesheet" href="chapter-four.css" />
+  <link rel="stylesheet" href="chapter-four-cinema.css" />
+</head>
+<body>
+  <main class="game" id="game" aria-label="Glitch Girl: Yandere Protocol">
+    <div class="scene" id="scene" data-scene="library">
+      <div class="art-bg" id="artBg" aria-hidden="true"></div>
+      <div class="library-cg library-bookshelf" aria-hidden="true">
+        <img src="assets/library-bookshelf.jpg" alt="" />
+      </div>
+      <div class="library-cg library-conversation" aria-hidden="true">
+        <img src="assets/library-encounter.jpg" alt="" />
+        <span class="library-rain"></span>
+        <span class="library-corruption"></span>
+        <img class="library-yuno-smile" src="assets/library-yuno-smile.webp" alt="" />
+        <span class="eyelid-frames library-yuno-eyes"></span>
+        <span class="eyelid-frames library-arime-eyes"></span>
+        <canvas class="chapter-four-slices" id="chapterFourLibrarySlices" hidden></canvas>
+      </div>
+      <div class="library-cg library-reaction" aria-hidden="true">
+        <img src="assets/yuno-library-reaction.jpg" alt="" />
+        <img class="reaction-expression" data-expression="disappointment" src="assets/yuno-reaction-disappointment.webp" alt="" />
+        <img class="reaction-expression" data-expression="melancholy" src="assets/yuno-reaction-melancholy.webp" alt="" />
+        <img class="reaction-expression" data-expression="unease" src="assets/yuno-reaction-unease.webp" alt="" />
+        <span class="library-rain"></span>
+        <span class="library-corruption"></span>
+      </div>
+      <div class="library-cg chapter-cg" data-shot="rejection" aria-hidden="true">
+        <img src="assets/chapter-one-rejection.jpg" alt="" />
+      </div>
+      <div class="library-cg chapter-cg" data-shot="reflection-on-argument" aria-hidden="true">
+        <img src="assets/chapter-one-reflection-on-argument.jpg" alt="" />
+      </div>
+      <div class="library-cg chapter-cg" data-shot="anomaly" aria-hidden="true">
+        <img src="assets/chapter-one-anomaly.jpg" alt="" />
+        <span class="library-corruption"></span>
+      </div>
+      <div class="library-cg chapter-cg" data-shot="window" aria-hidden="true">
+        <img src="assets/chapter-one-window.jpg" alt="" />
+        <span class="library-rain"></span>
+      </div>
+      <div class="library-cg chapter-cg" data-shot="phone" aria-hidden="true">
+        <img src="assets/chapter-one-phone.jpg" alt="" />
+      </div>
+      <div class="chapter-blackout" aria-hidden="true"></div>
+      <div class="library-cg chapter-cg ch2-art" data-ch2-art="waiting" aria-hidden="true">
+        <img src="assets/chapter-two-waiting.jpg" alt="" />
+      </div>
+      <div class="library-cg chapter-cg ch2-art" data-ch2-art="call" aria-hidden="true">
+        <img src="assets/chapter-two-call.jpg" alt="" />
+        <img class="ch2-call-expression" data-call-expression="disappointed" src="assets/chapter-two-call-disappointed.webp" alt="" />
+        <img class="ch2-call-expression" data-call-expression="uneasy" src="assets/chapter-two-call-uneasy.webp" alt="" />
+      </div>
+      <div class="library-cg chapter-cg ch2-art" data-ch2-art="phone" aria-hidden="true">
+        <img src="assets/chapter-one-phone.jpg" alt="" />
+      </div>
+      <div class="library-cg chapter-cg ch2-art" data-ch2-art="rejection" aria-hidden="true">
+        <img src="assets/chapter-one-rejection.jpg" alt="" />
+      </div>
+      <div class="library-cg chapter-cg ch2-art" data-ch2-art="guarded" aria-hidden="true">
+        <img src="assets/chapter-one-reflection-on-argument.jpg" alt="" />
+        <span class="library-corruption"></span>
+      </div>
+      <div class="null-stage" aria-hidden="true">
+        <div class="null-composition">
+          <div class="null-form">
+            <img class="null-figure" src="assets/chapter-two-null.jpg" alt="" />
+            <span class="null-cloak"></span>
+            <span class="null-ghost"></span>
+          </div>
+          <span class="null-eye"></span>
+          <canvas class="chapter-four-slices" id="chapterFourNullSlices" hidden></canvas>
+        </div>
+        <span class="null-scan"></span>
+      </div>
+      <div class="chapter-two-rift" aria-hidden="true"></div>
+      <div class="chapter-three-dark" aria-hidden="true"></div>
+      <div class="chapter-three-interference" aria-hidden="true"></div>
+      <div class="chapter-three-cinema" aria-hidden="true">
+        <div class="chapter-three-stranger">
+          <div class="stranger-portrait">
+            <img src="assets/chapter-three-stranger.webp" alt="" />
+            <span class="stranger-fragments"></span>
+            <span class="stranger-eye-shadow"></span>
+          </div>
+        </div>
+        <div class="chapter-three-yuno yuno-hands">
+          <span class="yuno-energy"></span>
+          <img src="assets/chapter-three-yuno-hands.webp" alt="" />
+          <span class="yuno-partial-color"></span>
+          <span class="yuno-gaze"></span>
+          <span class="yuno-pixel-fragments"></span>
+          <span class="yuno-rgb-displacement"></span>
+        </div>
+        <div class="chapter-three-yuno yuno-advanced">
+          <span class="yuno-energy"></span>
+          <img src="assets/chapter-three-yuno-corrupted.webp" alt="" />
+          <span class="yuno-pixel-fragments"></span>
+          <span class="yuno-rgb-displacement"></span>
+        </div>
+      </div>
+      <div class="chapter-four-system" aria-hidden="true">
+        <span class="system-trace">YANDERE_PROTOCOL.exe<br>ENTITY: YUNO<br>FRAME_BUFFER<br>STATE: ACTIVE</span>
+        <span class="system-trace">WORLD_STATE<br>RECORD_STREAM<br>MEMORY_INDEX</span>
+        <span class="system-trace">01001101 01000101<br>0x17:42 // SYNC<br>SEQUENCE_04</span>
+      </div>
+      <div class="chapter-four-closeup" id="chapterFourCloseup" aria-hidden="true" hidden>
+        <div class="chapter-four-camera">
+          <img id="chapterFourPortrait" decoding="async" alt="" />
+          <span class="chapter-four-color"></span>
+          <span class="eyelid-frames menu-eyes chapter-four-eyes"></span>
+          <span class="chapter-four-gaze"></span>
+          <canvas class="chapter-four-slices" id="chapterFourFaceSlices" hidden></canvas>
+        </div>
+      </div>
+      <div class="chapter-four-veil" aria-hidden="true"></div>
+      <div class="window" aria-hidden="true"><div class="rain" id="rain"></div><div class="window-glow"></div></div>
+      <div class="library-silhouette" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="scene-vignette" aria-hidden="true"></div>
+      <div class="grain" aria-hidden="true"></div>
+      <div class="character character-yuno" id="yuno" aria-label="Юно Такимисоу"><img class="base-sprite" id="yunoSprite" src="assets/yuno-neutral.png" alt="" /><img class="glitch-echo glitch-echo-cyan" id="yunoGlitchCyan" src="assets/yuno-neutral.png" alt="" /><img class="glitch-echo glitch-echo-rose" id="yunoGlitchRose" src="assets/yuno-neutral.png" alt="" /><span class="sprite-corruption" aria-hidden="true"></span><span class="sprite-fragment" aria-hidden="true"></span><img class="transformation-sprite" id="yunoFormSprite" src="assets/yuno-transformed.png" alt="" /></div>
+      <div class="character character-arime" id="arime" aria-label="Ариме"><img class="base-sprite" id="arimeSprite" src="assets/arime-neutral.png" alt="" /></div>
+      <div class="chapter-mark"><span id="chapterLabel">ПРОЛОГ</span><span class="mark-line"></span><span id="locationLabel">БИБЛИОТЕКА · 17:42</span></div>
+      <button class="top-icon history-trigger" id="historyBtn" aria-label="История диалогов" title="История">≡</button>
+      <button class="top-icon menu-trigger" id="menuBtn" aria-label="Главное меню" title="Меню">⌂</button>
+      <div class="glitch-layer" id="glitchLayer" aria-hidden="true"></div>
+      <section class="dialogue" id="dialogue" aria-live="polite">
+        <div class="dialogue-meta"><span class="speaker" id="speaker"></span><span class="advance-hint" id="advanceHint">НАЖМИТЕ, ЧТОБЫ ПРОДОЛЖИТЬ <b>⌄</b></span></div>
+        <div class="dialogue-text" id="dialogueText"></div>
+        <button class="dialogue-next" id="dialogueNext" aria-label="Продолжить диалог"></button>
+      </section>
+      <section class="interstitial" id="interstitial" hidden>
+        <p class="interstitial-text" id="interstitialText" aria-live="polite"></p>
+        <button class="interstitial-next" id="interstitialNext" type="button" aria-label="Продолжить диалог"></button>
+      </section>
+      <section class="choices" id="choices" aria-label="Выберите ответ" hidden></section>
+      <section class="chapter-three-document" id="chapterThreeDocument" tabindex="0" hidden></section>
+      <section class="puzzle-panel memory-puzzle" id="memoryPuzzle" aria-labelledby="memoryHeading" hidden>
+        <h2 id="memoryHeading" tabindex="-1">MEMORY_RECONSTRUCTION</h2>
+        <div class="memory-description">
+          <p>Обнаружены повреждённые фрагменты воспоминаний.</p>
+          <p>Выберите подлинную реплику в каждом фрагменте.</p>
+        </div>
+        <form>
+          <div class="memory-fragments"></div>
+          <div class="memory-actions">
+            <button class="soft-button memory-hint-toggle" type="button" aria-controls="memoryHint" aria-expanded="false">Подсказка</button>
+            <button class="primary-button" type="submit" disabled>Восстановить воспоминания</button>
+          </div>
+          <p class="memory-hint" id="memoryHint" hidden>Вспомните реальные разговоры с Ариме. Повреждённые фрагменты могут противоречить тому, что произошло.</p>
+        </form>
+        <p class="memory-feedback" role="status"></p>
+        <button class="primary-button memory-next" type="button" hidden>Продолжить ↗</button>
+      </section>
+      <section class="puzzle-panel memory-puzzle protocol-puzzle" id="protocolPuzzle" aria-labelledby="protocolHeading" hidden>
+        <h2 id="protocolHeading" tabindex="-1">Восстановление доступа</h2>
+        <p>Соберите команды по порядку. Нажмите на выбранную команду, чтобы убрать её из последовательности.</p>
+        <form>
+          <h3 id="protocolSequenceLabel">Последовательность</h3>
+          <ol class="protocol-sequence" aria-labelledby="protocolSequenceLabel"></ol>
+          <h3 id="protocolPoolLabel">Доступные команды</h3>
+          <div class="protocol-pool" role="group" aria-labelledby="protocolPoolLabel"></div>
+          <div class="memory-actions">
+            <button class="soft-button protocol-reset" type="button" disabled>Сбросить</button>
+            <button class="primary-button" type="submit" disabled>Восстановить доступ</button>
+          </div>
+          <p class="memory-feedback" role="status"></p>
+        </form>
+      </section>
+      <div class="phone-view" id="phoneView" inert>
+        <section class="phone-device" aria-label="Телефон Юно">
+          <div class="phone-status" aria-hidden="true"><span></span></div>
+          <div class="phone-face">
+            <time id="phoneClock">17:43</time>
+            <div class="phone-notification" id="phoneNotification" hidden>
+              <strong>Ариме</strong>
+              <span>Новое сообщение</span>
+            </div>
+            <div class="phone-notification" id="phoneThread" hidden>
+              <strong>Ариме</strong>
+              <span>Дата повреждена</span>
+              <small>MESSAGE_ORDER_CORRUPTED</small>
+            </div>
+            <div class="chapter-two-phone" id="chapterTwoPhone" hidden>
+              <strong class="chapter-two-phone-notice" id="chapterTwoPhoneNotice" hidden></strong>
+              <div class="chapter-two-thread" id="chapterTwoThread" aria-live="polite"></div>
+              <button class="dialogue-next chapter-two-phone-next" id="chapterTwoPhoneNext" type="button" aria-label="Продолжить" hidden></button>
+            </div>
+          </div>
+          <section class="puzzle-panel" id="puzzlePanel" hidden>
+            <div class="puzzle-heading"><span class="eyebrow">ВОССТАНОВЛЕНИЕ ПЕРЕПИСКИ</span><h2>Повреждённая переписка</h2><p>Восстановите последовательность сообщений в хронологическом порядке.</p><strong class="puzzle-date" id="puzzleDate" aria-live="polite">Дата повреждена</strong><p class="puzzle-error" id="puzzleError">MESSAGE_ORDER_CORRUPTED</p></div>
+            <div class="puzzle-feedback" id="puzzleFeedback" aria-live="polite"></div>
+            <div class="message-tray" id="messageTray"></div>
+            <div class="puzzle-actions"><button class="soft-button" id="resetPuzzle">Сбросить</button><button class="primary-button" id="checkPuzzle">Проверить порядок <span>↗</span></button></div>
+          </section>
+        </section>
+      </div>
+      <section class="chapter-title" id="chapterTitleCard" hidden aria-live="polite">
+        <p id="chapterCardLabel"></p>
+        <h2 id="chapterCardTitle"></h2>
+        <span id="chapterCardSubtitle" hidden></span>
+        <button class="soft-button" id="chapterCardNext">Продолжить ↗</button>
+      </section>
+      <div class="quick-tools" id="quickTools"><button id="quickSave">СОХРАНИТЬ <span>⌘ S</span></button><button id="quickHistory">ЖУРНАЛ</button></div>
+      <div class="menu-screen" id="menuScreen">
+        <div class="menu-atmosphere"></div>
+        <div class="menu-yuno" aria-hidden="true">
+          <div class="menu-yuno-art">
+            <img class="menu-yuno-portrait" src="assets/yuno-menu-portrait.png" alt="" />
+            <img class="menu-yuno-echo menu-yuno-echo-cyan" src="assets/yuno-menu-portrait.png" alt="" />
+            <img class="menu-yuno-echo menu-yuno-echo-rose" src="assets/yuno-menu-portrait.png" alt="" />
+            <img class="menu-yuno-fragment" src="assets/yuno-menu-portrait.png" alt="" />
+            <span class="menu-uniform-noise" aria-hidden="true"></span>
+            <span class="eyelid-frames menu-eyes"></span>
+          </div>
+        </div>
+        <div class="menu-foreground" aria-hidden="true"></div>
+        <div class="menu-yuno-overlap" aria-hidden="true">
+          <img class="menu-elbow menu-elbow-left" src="assets/yuno-menu-portrait.png" alt="" />
+          <img class="menu-elbow menu-elbow-right" src="assets/yuno-menu-portrait.png" alt="" />
+        </div>
+        <div class="menu-content">
+          <div class="title-lockup"><span class="title-kicker">A STORY ABOUT CHOICE</span><h1>GLITCH<br><em>GIRL</em></h1><div class="title-sub">YANDERE PROTOCOL <span>✳</span></div></div>
+          <div class="menu-rule"></div>
+          <nav class="main-menu" aria-label="Главное меню">
+            <button data-action="new" class="menu-item active"><span class="menu-index">01</span><span>Новая игра</span><i>↗</i></button>
+            <button data-action="continue" class="menu-item"><span class="menu-index">02</span><span>Продолжить</span><i>↗</i></button>
+            <button data-action="load" class="menu-item"><span class="menu-index">03</span><span>Загрузить</span><i>↗</i></button>
+            <button data-action="gallery" class="menu-item"><span class="menu-index">04</span><span>Галерея</span><i>↗</i></button>
+            <button data-action="settings" class="menu-item"><span class="menu-index">05</span><span>Настройки</span><i>↗</i></button>
+          </nav>
+          <div class="menu-foot"><span>v.0.1 — ПРОЛОГ</span><span>ДОЖДЬ НЕ ЗАПОМИНАЕТ</span></div>
+        </div>
+        <div class="menu-side-note">КТО ВЫБРАЛ ТЕБЯ?</div>
+        <button class="menu-close" id="menuClose" aria-label="Закрыть меню">×</button>
+      </div>
+      <div class="modal-backdrop" id="modalBackdrop" hidden>
+        <section class="modal" id="modal" role="dialog" aria-modal="true"></section>
+      </div>
+      <div class="toast" id="toast" role="status"></div>
+    </div>
+  </main>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

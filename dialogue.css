@@ -1,0 +1,163 @@
+.dialogue,
+.dialogue.narration {
+  padding: 13px 30px 28px;
+}
+
+.dialogue .dialogue-meta,
+.dialogue.narration .dialogue-meta {
+  position: static;
+  height: auto;
+  min-height: 28px;
+  gap: 12px;
+  align-items: center;
+  margin: 0 0 12px;
+}
+
+.dialogue .speaker {
+  max-width: 100%;
+  min-width: 0;
+  flex: 0 1 auto;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  border-bottom-color: currentColor;
+}
+
+.dialogue .advance-hint {
+  flex: 0 0 auto;
+  max-width: 45%;
+  margin: 0 0 0 auto;
+}
+
+.dialogue .dialogue-text { padding-right: 20px; }
+
+.choices[hidden],
+.scene[data-presentation]:not([data-presentation="choices"]) .choices,
+.dialogue[hidden],
+.interstitial[hidden],
+.scene.prologue-dark .choices,
+.scene.prologue-dark .dialogue { display: none; }
+
+.dialogue.no-click .dialogue-next { visibility: hidden; pointer-events: none; }
+
+.scene.prologue-dark { background: #000; }
+.scene.prologue-dark .glitch-layer { visibility: hidden; }
+
+/* The first solo CG is a cut. A fade here would expose the dark scene behind it. */
+.library-reaction-shot[data-presentation="dialogue"] .library-reaction { transition: none; }
+
+.opening-dissolve .chapter-blackout { transition: opacity .65s ease; }
+.effects-off.opening-dissolve .chapter-blackout { transition: none; }
+
+.scene.prologue-dark .grain {
+  z-index: 10;
+  opacity: calc(.012 + .056 * var(--interference, 0));
+  animation: grain 2.6s steps(2) infinite;
+  transition: opacity .65s ease;
+}
+
+.scene.prologue-dark::after {
+  content: "";
+  position: absolute;
+  z-index: 10;
+  inset: 0;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(to bottom, transparent 0 4px, #bb9fa311 4px 5px),
+    linear-gradient(to bottom, transparent 38%, #bb9fa310 49%, transparent 64%);
+  background-size: auto, 100% 160%;
+  opacity: calc(.07 + .44 * var(--interference, 0));
+  animation: interstitial-scan 18s linear infinite;
+  transition: opacity .65s ease;
+}
+
+.interstitial {
+  position: absolute;
+  z-index: 11;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: max(24px, env(safe-area-inset-top)) max(7vw, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) max(7vw, env(safe-area-inset-left));
+  text-align: center;
+}
+
+.interstitial-text {
+  max-width: 26ch;
+  margin: 0;
+  color: #f1e4e8;
+  font: 400 clamp(24px, 4.2vw, 50px)/1.45 var(--serif);
+  letter-spacing: .012em;
+  overflow-wrap: anywhere;
+  text-shadow: 0 0 18px #cd93a83d;
+}
+
+.interstitial-distortion .interstitial-text {
+  animation: interstitial-type calc(14s - 5s * var(--interference, 0)) linear infinite;
+}
+
+.interstitial-text.internal-monologue { font-style: italic; }
+
+.interstitial-next {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  border: 0;
+  padding: 0;
+  background: transparent;
+}
+
+.interstitial-next:focus-visible {
+  outline: 1px solid #af8393;
+  outline-offset: -12px;
+}
+
+.scene.menu-open .interstitial { visibility: hidden; pointer-events: none; }
+
+@keyframes interstitial-scan {
+  from { background-position: 0 0, 0 100%; }
+  to { background-position: 0 5px, 0 0; }
+}
+
+@keyframes interstitial-type {
+  0%, 72%, 77%, 100% { transform: none; text-shadow: 0 0 18px #cd93a83d; }
+  74%, 74.5% {
+    transform: translateX(calc(2px * var(--interference, 0)));
+    text-shadow: 2px 0 rgb(232 139 164 / calc(.52 * var(--interference, 0))),
+      -2px 0 rgb(135 172 198 / calc(.48 * var(--interference, 0)));
+  }
+  75.5% { transform: translateX(calc(-1px * var(--interference, 0))); }
+}
+
+.scene.interstitial-outro .interstitial-text { animation: interstitial-farewell 1.2s ease both; }
+.scene.prologue-dark.interstitial-outro::after,
+.scene.prologue-dark.interstitial-outro .grain { opacity: 0; }
+
+@keyframes interstitial-farewell {
+  0%, 16% { opacity: 1; transform: none; }
+  20% { transform: translateX(3px); text-shadow: -3px 0 #96c0db8c, 3px 0 #e288a896; }
+  28% { opacity: 1; transform: none; text-shadow: 0 0 18px #cd93a83d; }
+  100% { opacity: 0; transform: none; }
+}
+
+.scene.prologue-dark.effects-off::after,
+.scene.prologue-dark.effects-off .grain,
+.scene.effects-off .interstitial-text { animation: none; transition: none; }
+.scene.effects-off.interstitial-outro .interstitial-text { opacity: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .opening-dissolve .chapter-blackout,
+  .scene.prologue-dark::after,
+  .scene.prologue-dark .grain,
+  .scene .interstitial-text { animation: none !important; transition: none; }
+  .scene.interstitial-outro .interstitial-text { opacity: 0; }
+}
+
+@media (max-width: 700px) {
+  .dialogue,
+  .dialogue.narration { padding: 10px 18px 24px; }
+  .dialogue .dialogue-meta,
+  .dialogue.narration .dialogue-meta { margin-bottom: 9px; }
+}
+
+@media (max-height: 420px) {
+  .interstitial-text { max-width: 34ch; font-size: clamp(20px, 7vh, 29px); }
+}

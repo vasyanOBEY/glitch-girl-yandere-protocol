@@ -1,0 +1,331 @@
+.chapter-four-system,
+.chapter-four-closeup,
+.chapter-four-veil {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.chapter-four-system,
+.chapter-four-veil,
+.chapter-four-closeup[hidden],
+.chapter-four-slices[hidden] { display: none; }
+
+.scene[data-ch4-digital="true"] .chapter-four-system {
+  display: block;
+  z-index: 4;
+  background: radial-gradient(ellipse at 66% 42%, #421529 0%, #130912 45%, #040305 77%);
+}
+
+.scene[data-ch4-digital="true"] .yuno-hands { left: 63%; top: 8%; width: min(81vw, 105svh); }
+.scene[data-ch4-digital="true"] .yuno-advanced { left: 65%; }
+.scene[data-ch4-digital="true"][data-ch4-view="yuno"] .chapter-three-yuno { left: 50%; }
+.scene[data-ch4-digital="true"][data-scene="ch4_final_choice"] .chapter-three-yuno { left: 39%; }
+.scene[data-ch4-digital="true"] .yuno-hands img { filter: brightness(.97) drop-shadow(0 12px 28px #180612); }
+
+.chapter-four-system::before,
+.chapter-four-system::after {
+  content: "";
+  position: absolute;
+  inset: -16%;
+}
+
+.chapter-four-system::before {
+  background: repeating-radial-gradient(ellipse at 66% 42%, transparent 0 6%, #7e244833 7%, #270b21a1 8%, transparent 10% 13%);
+  transform: rotate(-13deg) scale(1.08, .86);
+  animation: protocol-ripple 16s ease-in-out infinite alternate;
+}
+
+.chapter-four-system::after {
+  background:
+    linear-gradient(0deg, #f083a1a3 1px, transparent 1px) 0 0 / 109px 31px,
+    radial-gradient(circle, #ffd0db 0 1px, transparent 1.5px) 0 0 / 119px 83px,
+    radial-gradient(circle, #fc6786 0 1px, transparent 2px) 27px 33px / 91px 131px;
+  mask-image: radial-gradient(ellipse at 55% 42%, #000 8%, transparent 72%);
+  opacity: .2;
+  animation: protocol-drift 14s linear infinite;
+}
+
+.system-trace {
+  position: absolute;
+  width: min(32vw, 260px);
+  padding: 13px;
+  border: 1px solid #a9688a56;
+  background: linear-gradient(#2b1428, #0c070d48);
+  color: #bd8ca994;
+  font: 10px/1.85 var(--mono);
+  letter-spacing: .12em;
+  opacity: .54;
+  animation: protocol-float 8s ease-in-out infinite alternate;
+}
+.system-trace:nth-child(1) { left: 9%; top: 16%; }
+.system-trace:nth-child(2) { left: 67%; top: 27%; animation-delay: -5s; }
+.system-trace:nth-child(3) { left: 33%; top: 53%; animation-delay: -2s; }
+
+@keyframes protocol-ripple { to { transform: translate(-3%, 6%) rotate(8deg) scale(1.2, .91); } }
+@keyframes protocol-drift { to { transform: translate(41px, -75px); } }
+@keyframes protocol-float { to { transform: translate(12px, -14px); } }
+
+.scene[data-ch4-view]:not([data-ch4-view=""]) .chapter-mark {
+  z-index: 11;
+  max-width: 62%;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  color: #ffedf2;
+  text-shadow: 0 1px 7px #1e0516, 0 0 9px #1e0516;
+}
+.scene[data-scene="ch4_love-restored"] #locationLabel { font-size: clamp(10px, 1.7vw, 15px); font-variant-numeric: tabular-nums; }
+.scene[data-ch4-view]:not([data-ch4-view=""]) .speaker::after,
+.scene[data-ch4-view]:not([data-ch4-view=""]) .dialogue::after { display: none; }
+.scene[data-ch4-view]:not([data-ch4-view=""]) .dialogue { background: linear-gradient(105deg, #170b14f5, #291421f0); }
+.scene[data-ch4-view]:not([data-ch4-view=""]) .null-scan { opacity: calc(.06 + var(--ch4-intensity) * .17); }
+.scene[data-ch4-view="null"] .null-stage {
+  background: radial-gradient(ellipse at 50% 30%, #250b1b, #030204 70%);
+  transition: opacity .4s ease, visibility 0s .4s;
+  transition-delay: 0s;
+}
+.scene[data-ch4-view="null"] .null-composition {
+  top: 50%;
+  width: max(100vw, 175svh);
+  isolation: isolate;
+}
+.scene[data-ch4-view="null"] .null-eye {
+  z-index: 2;
+  background: radial-gradient(ellipse, #ffe3cc 0 15%, #ff252f 24% 58%, #920b27 80%);
+  box-shadow: 0 0 6px 1px #e82646, 0 0 calc(4px + 22px * var(--ch4-intensity)) #ff164fbf,
+    0 0 calc(16px + 63px * var(--ch4-intensity)) #b40735bd;
+}
+.scene[data-ch4-view="null"] .null-stage::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -35%;
+  background:
+    repeating-radial-gradient(ellipse at 50% 45%, transparent 0 4%, #93152d92 6%, #2a0613a6 7%, transparent 10%),
+    conic-gradient(from 16deg, #0b0307, #690e23, #10040e, #ac2142, #13040c, #0b0307);
+  mask-image: radial-gradient(ellipse at center, transparent 12%, #000 31%, transparent 60%);
+  opacity: calc(.15 + var(--ch4-intensity) * .56);
+  mix-blend-mode: screen;
+  animation: protocol-ripple 7s ease-in-out infinite alternate-reverse;
+}
+.scene[data-ch4-view="null"] .null-stage { isolation: isolate; }
+.scene[data-ch4-view="null"] .null-composition { z-index: 1; mix-blend-mode: screen; }
+.scene[data-ch4-view="null"] .null-ghost { display: none; }
+.scene[data-scene="ch4_fatal-error"] .null-stage { opacity: .96; }
+
+.chapter-four-slices {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.chapter-four-closeup {
+  z-index: 9;
+  background: radial-gradient(ellipse at 50% 34%, #4b203c, #160a19 55%, #060309 83%);
+}
+.chapter-four-closeup::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, #08040d 8%, #0f0511a0 29%, transparent 72%);
+}
+.chapter-four-camera {
+  position: absolute;
+  left: 50%;
+  width: var(--shot-width);
+  aspect-ratio: var(--shot-ratio);
+  top: var(--shot-top);
+  transform: translateX(-50%) scale(var(--shot-scale, 1)) rotate(var(--shot-tilt, 0deg));
+  transform-origin: 50% 36%;
+  transition: transform 1.6s cubic-bezier(.2, .65, .28, 1);
+}
+.chapter-four-camera img,
+.chapter-four-color {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.scene[data-ch4-shot="player"] .chapter-four-camera {
+  --shot-width: min(86vw, 57svh);
+  --shot-ratio: 832 / 1216;
+  --shot-top: clamp(8px, 3svh, 44px);
+  --shot-scale: calc(1 + var(--ch4-push) * .034);
+  --shot-tilt: calc(var(--ch4-push) * -.29deg);
+  filter: brightness(.9) saturate(1.1) drop-shadow(0 0 38px #8020473d);
+}
+.scene[data-ch4-shot="player"] .chapter-four-color {
+  background: url("assets/yuno-menu-portrait.png") center / 100% 100%;
+  filter: brightness(.6) saturate(1.4) hue-rotate(-9deg);
+  clip-path: polygon(5% 4%, 92% 4%, 92% 94%, 72% 97%, 72% 55%, 68% 39%, 63% 30%, 57% 27%, 44% 27%, 37% 31%, 31% 42%, 26% 61%, 28% 96%, 5% 96%);
+}
+.scene[data-ch4-shot="player"]:not(.effects-off) .chapter-four-gaze {
+  position: absolute;
+  inset: 0;
+  background: url("assets/yuno-menu-portrait.png") center / 100% 100%;
+  clip-path: polygon(32% 35.2%, 42% 34.8%, 42% 38%, 32% 39%, 32% 35.2%,
+    53% 33.8%, 62% 32.9%, 62% 35.6%, 53% 36.5%, 53% 33.8%);
+  animation: player-focus 6.3s ease-in-out infinite;
+}
+.chapter-four-eyes[data-frame] ~ .chapter-four-gaze { visibility: hidden; }
+@keyframes player-focus {
+  0%, 18%, 58%, 100% { transform: none; }
+  35%, 45% { transform: translate(.55px, -.5px); }
+}
+.scene[data-ch4-shot="player"] .chapter-four-camera::before {
+  content: "";
+  position: absolute;
+  top: 97.5%;
+  inset-inline: -120vw;
+  height: 32%;
+  background: linear-gradient(#653d50, #211422 22%, #140a15 75%);
+  box-shadow: 0 -1px #8a5569, inset 0 4px #180d19;
+}
+.scene[data-ch4-shot="fatal"] .chapter-four-camera {
+  --shot-width: max(150vw, 169svh);
+  --shot-ratio: 1150 / 787;
+  --shot-top: -19%;
+  filter: brightness(.82) saturate(1.27) drop-shadow(0 0 27px #9b254e66);
+  mask-image: radial-gradient(ellipse at 50% 38%, #000 25%, #000d 43%, transparent 68%);
+}
+.scene[data-ch4-shot="fatal"] .chapter-four-color {
+  background: url("assets/chapter-three-yuno-hands.webp") center / 100% 100%;
+  mask: url("assets/chapter-three-hair-and-eyes.webp") center / 100% 100% no-repeat;
+  filter: brightness(.5) saturate(1.55);
+}
+.scene[data-ch4-shot="fatal"] .chapter-four-closeup {
+  background:
+    linear-gradient(#18050db8, #060308d9), url("assets/library-rain.jpg") center / cover;
+}
+.scene[data-ch4-shot="fatal"] .chapter-four-closeup::before {
+  content: "";
+  position: absolute;
+  inset: -25%;
+  background: repeating-radial-gradient(ellipse at 54% 46%, transparent 0 5%, #8a1939a3 7%, #1b030e 9%, transparent 12%);
+  mask-image: radial-gradient(ellipse at 52% 53%, transparent 15%, #000 39%, transparent 71%);
+  animation: protocol-ripple 6s ease-in-out infinite alternate;
+}
+.scene[data-ch4-shot="fatal"] .chapter-four-closeup::after {
+  background: linear-gradient(to top, #070307 9%, transparent 66%),
+    repeating-linear-gradient(0deg, transparent 0 6px, #de47671c 7px 8px);
+}
+.scene[data-ch4-shot] .chapter-four-closeup { animation: chapter-four-cut .46s ease-out both; }
+@keyframes chapter-four-cut { from { opacity: 0; } }
+
+.scene[data-ch4-gothic="true"] .yuno-advanced::before,
+.scene[data-ch4-gothic="true"] .yuno-advanced::after,
+.scene[data-ch4-gothic="true"][data-ch4-shot="fatal"] .chapter-four-camera::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+.scene[data-ch4-gothic="true"] .yuno-advanced::before {
+  inset: 1% -66% 12%;
+  background: repeating-linear-gradient(0deg, #1b0312 0 6px, #761333 8px 9px, #260615 12px 30px);
+  clip-path: polygon(49% 40%, 44% 42%, 25% 19%, 17% 22%, 1% 3%, 7% 37%, 28% 45%, 9% 43%, 17% 55%, 34% 61%, 27% 62%, 32% 70%, 49% 63%, 51% 63%, 67% 70%, 72% 61%, 66% 60%, 83% 55%, 91% 43%, 72% 46%, 93% 38%, 99% 4%, 83% 22%, 75% 19%, 56% 42%, 51% 40%);
+  opacity: .88;
+  animation: gothic-fragments 4.9s ease-in-out infinite;
+}
+.scene[data-ch4-gothic="true"] .yuno-advanced::after,
+.scene[data-ch4-gothic="true"][data-ch4-shot="fatal"] .chapter-four-camera::after {
+  z-index: -1;
+  inset: 0 33% auto;
+  height: 7%;
+  border: 2px dashed #e13d75;
+  border-left-color: transparent;
+  border-radius: 50%;
+  box-shadow: inset 0 0 10px #e324685c, 0 0 18px #bc165c93;
+  transform: translateY(-12%) rotate(-9deg);
+  animation: gothic-halo 5s ease-in-out infinite alternate;
+}
+.scene[data-ch4-gothic="true"][data-ch4-shot="fatal"] .chapter-four-camera::after { inset: 12% 37% auto; }
+@keyframes gothic-fragments { 45% { transform: skewY(-2deg) scaleX(1.08); opacity: .65; } }
+@keyframes gothic-halo { to { transform: translate(2px, -18%) rotate(-6deg); opacity: .58; } }
+
+.scene[data-ch4-ending="love-restored"] .library-conversation,
+.ending-art[data-art="love-restored"] { filter: sepia(.25) saturate(1.25) brightness(1.25); }
+.scene[data-ch4-ending="love-restored"] .library-conversation::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 57% 9%, #ffe7ac84, transparent 62%);
+  mix-blend-mode: screen;
+  animation: warm-light 13s ease-in-out infinite alternate;
+}
+@keyframes warm-light { to { opacity: .64; transform: translateX(-1%); } }
+.scene[data-ch4-ending="let-me-go"] :is(.library-conversation, [data-shot="window"]),
+.ending-art[data-art="let-me-go"] { filter: saturate(.58) brightness(.86); }
+.scene[data-ch4-view="alone"] [data-shot="window"] .library-rain { opacity: .07; transition: opacity 2s ease; }
+.scene[data-ch4-ending="perfect-illusion"] .library-conversation,
+.ending-art[data-art="perfect-illusion"] { filter: sepia(.18) saturate(1.28) brightness(1.1); }
+.scene[data-ch4-ending="perfect-illusion"] .library-conversation::after,
+.ending-art[data-art="perfect-illusion"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 62% 17%, #ff98d152, #760b4f34 61%, #13051566);
+  pointer-events: none;
+}
+.scene[data-ch4-ending="perfect-illusion"] .library-conversation::after {
+  animation: protocol-loop 6s ease-in-out infinite;
+  opacity: calc(.5 + .5 * var(--ch4-intensity));
+}
+@keyframes protocol-loop { 50% { transform: translateY(2%); } }
+.scene[data-ch4-ending="fatal-error"] .library-conversation { filter: saturate(.72) brightness(.48) sepia(.3); }
+.ending-art[data-art="fatal-error"] { filter: saturate(1.4) brightness(.74); }
+.ending-art[data-art="player-found"] { filter: saturate(1.25) brightness(.8) hue-rotate(-9deg); }
+.scene:is([data-ch4-ending="love-restored"], [data-ch4-ending="perfect-illusion"], [data-ch4-ending="fatal-error"])[data-ch4-view="library"] .library-rain,
+.scene[data-ch4-view]:not([data-ch4-view=""]) :is(.library-corruption, .glitch-layer) { display: none; }
+.scene[data-ch4-view]:not([data-ch4-view=""]):not(.prologue-dark) .grain { animation: none; }
+.scene[data-ch4-view]:not([data-ch4-view=""]):not(.effects-off)[data-ch4-gothic="true"] .dialogue {
+  animation: ch3-record-edge 7s ease-in-out infinite;
+}
+
+.scene.chapter-four-outro .chapter-four-veil {
+  display: block;
+  z-index: 13;
+  background: #000;
+  animation: chapter-four-black 1.1s ease-in both;
+}
+.scene.chapter-four-outro[data-ch4-ending="fatal-error"] .chapter-four-veil { animation: chapter-four-break 1.65s ease-in both; }
+@keyframes chapter-four-black { from { opacity: 0; } to { opacity: 1; } }
+@keyframes chapter-four-break {
+  0% { opacity: 0; clip-path: inset(0); }
+  26% { opacity: .24; clip-path: polygon(0 8%, 88% 8%, 88% 35%, 100% 35%, 100% 58%, 7% 58%, 7% 85%, 0 85%); }
+  62% { opacity: .8; clip-path: inset(0); }
+  100% { opacity: 1; clip-path: inset(0); }
+}
+.scene[data-scene="ch4_detected"] .interstitial-text { color: #e6a9c6; font: clamp(19px, 4.4vw, 42px)/1.45 var(--mono); letter-spacing: .12em; }
+
+.scene.effects-off[data-ch4-view]:not([data-ch4-view=""]) :is(.chapter-four-system, .chapter-four-closeup, .chapter-four-camera, .system-trace, .null-stage, .library-conversation),
+.scene.effects-off[data-ch4-view]:not([data-ch4-view=""]) :is(.chapter-four-system, .chapter-four-closeup, .null-stage, .library-conversation, .yuno-advanced, .chapter-four-camera)::before,
+.scene.effects-off[data-ch4-view]:not([data-ch4-view=""]) :is(.chapter-four-system, .null-stage, .library-conversation, .yuno-advanced, .chapter-four-camera)::after {
+  animation: none;
+  transition: none;
+}
+.scene.effects-off[data-ch4-shot="player"] .chapter-four-camera { --shot-scale: 1; --shot-tilt: 0deg; }
+
+@media (max-width: 700px) {
+  .scene[data-ch4-digital="true"] .chapter-three-yuno { left: 52%; }
+  .scene[data-ch4-digital="true"] .yuno-hands { top: 10%; width: min(107vw, 94svh); }
+  .scene[data-ch4-digital="true"][data-ch4-view="yuno"] .yuno-hands { top: 15%; }
+  .scene[data-ch4-digital="true"][data-scene="ch4_final_choice"] .chapter-three-yuno { left: 50%; }
+  .scene[data-ch4-shot="player"] .chapter-four-camera { --shot-width: min(99vw, 49svh); --shot-top: 10%; }
+  .scene[data-ch4-shot="fatal"] .chapter-four-camera { --shot-width: max(133vw, 115svh); --shot-top: 8%; }
+  .scene[data-ch4-view="alone"] [data-shot="window"] { left: 42%; }
+  .scene[data-ch4-view="library"] .library-conversation { width: min(158vw, 175svh); top: 39%; }
+  .scene[data-ch4-view="library"] { background: radial-gradient(ellipse at 50% 36%, #3f2f3d, #0d0911 75%); }
+  .scene[data-ch4-view="library"] .library-conversation {
+    mask-image: linear-gradient(to bottom, transparent, #000 8% 86%, transparent);
+  }
+  .scene[data-ch4-view]:not([data-ch4-view=""]) .dialogue { min-height: 18%; }
+  .scene[data-ch4-document]:not([data-ch4-document=""]) .dialogue { min-height: 0; }
+}
+
+@media (max-height: 420px) {
+  .scene[data-ch4-view]:not([data-ch4-view=""]) .dialogue .speaker { min-height: 32px; padding-block: 3px; }
+  .scene[data-ch4-view]:not([data-ch4-view=""]) .dialogue .dialogue-meta { margin-bottom: 6px; }
+}
